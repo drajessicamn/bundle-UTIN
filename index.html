@@ -6,177 +6,163 @@
 <title>Bundle de Alta Hospitalar Responsável — UTIN</title>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel" data-presets="react">
+<script>
+"use strict";
 const { useState, useMemo } = React;
-
-
 /* ---------- Conteúdo extraído do Bundle (versão 1.0) ---------- */
-
 const DOMINIOS = [
-  {
-    id: "d1",
-    titulo: "Domínio 1",
-    subtitulo: "Segurança e Prontidão para Alta",
-    itens: [
-      "Temperatura corporal estável em berço comum",
-      "Ganho ponderal adequado para alta",
-      "Alimentação estabelecida (aleitamento materno ou outra via prescrita)",
-      "Ausência de episódios recentes de apneia ou dessaturação",
-      "Estabilidade cardiorrespiratória",
-      "Triagem neonatal realizada conforme protocolo",
-      "Vacinação atualizada para idade",
-      "Exames complementares concluídos",
-      "Avaliação médica favorável para alta",
-      "Critérios clínicos para alta preenchidos",
-    ],
-  },
-  {
-    id: "d2",
-    titulo: "Domínio 2",
-    subtitulo: "Educação em Saúde e Preparo dos Cuidadores",
-    itens: [
-      "Orientações sobre amamentação realizadas",
-      "Orientações sobre higiene do RN realizadas",
-      "Orientações sobre administração de medicamentos realizadas",
-      "Orientações sobre posicionamento seguro fornecidas",
-      "Orientações sobre prevenção de infecções realizadas",
-      "Orientações sobre sinais de alerta fornecidas",
-      "Cuidador demonstrou compreensão das orientações",
-      "Cuidador realizou retorno demonstrativo dos cuidados ensinados",
-      "Material educativo entregue à família",
-      "Registro das orientações realizadas em prontuário",
-    ],
-  },
-  {
-    id: "d3",
-    titulo: "Domínio 3",
-    subtitulo: "Continuidade do Cuidado e Organização da Alta",
-    itens: [
-      "Consulta de seguimento agendada",
-      "Encaminhamento para Atenção Primária à Saúde realizado",
-      "Encaminhamento para especialidades realizado quando necessário",
-      "Cartão da Criança atualizado",
-      "Telefones de referência fornecidas",
-      "Plano Terapêutico entregue à família",
-      "Rede de apoio familiar identificada",
-      "Necessidades sociais avaliadas",
-      "Documentação da alta concluída",
-      "Checklist conferido integralmente antes da alta",
-    ],
-  },
+    {
+        id: "d1",
+        titulo: "Domínio 1",
+        subtitulo: "Segurança e Prontidão para Alta",
+        itens: [
+            "Temperatura corporal estável em berço comum",
+            "Ganho ponderal adequado para alta",
+            "Alimentação estabelecida (aleitamento materno ou outra via prescrita)",
+            "Ausência de episódios recentes de apneia ou dessaturação",
+            "Estabilidade cardiorrespiratória",
+            "Triagem neonatal realizada conforme protocolo",
+            "Vacinação atualizada para idade",
+            "Exames complementares concluídos",
+            "Avaliação médica favorável para alta",
+            "Critérios clínicos para alta preenchidos",
+        ],
+    },
+    {
+        id: "d2",
+        titulo: "Domínio 2",
+        subtitulo: "Educação em Saúde e Preparo dos Cuidadores",
+        itens: [
+            "Orientações sobre amamentação realizadas",
+            "Orientações sobre higiene do RN realizadas",
+            "Orientações sobre administração de medicamentos realizadas",
+            "Orientações sobre posicionamento seguro fornecidas",
+            "Orientações sobre prevenção de infecções realizadas",
+            "Orientações sobre sinais de alerta fornecidas",
+            "Cuidador demonstrou compreensão das orientações",
+            "Cuidador realizou retorno demonstrativo dos cuidados ensinados",
+            "Material educativo entregue à família",
+            "Registro das orientações realizadas em prontuário",
+        ],
+    },
+    {
+        id: "d3",
+        titulo: "Domínio 3",
+        subtitulo: "Continuidade do Cuidado e Organização da Alta",
+        itens: [
+            "Consulta de seguimento agendada",
+            "Encaminhamento para Atenção Primária à Saúde realizado",
+            "Encaminhamento para especialidades realizado quando necessário",
+            "Cartão da Criança atualizado",
+            "Telefones de referência fornecidas",
+            "Plano Terapêutico entregue à família",
+            "Rede de apoio familiar identificada",
+            "Necessidades sociais avaliadas",
+            "Documentação da alta concluída",
+            "Checklist conferido integralmente antes da alta",
+        ],
+    },
 ];
-
 const CUIDADOS = [
-  {
-    cuidado: "Banho do Recém-Nascido",
-    guia: "Como dar banho no bebê",
-    intervencoes: [
-      "Orientações sobre o banho do RN (controle térmico, temperatura da água)",
-      "Realização do banho no RN na presença do cuidador",
-      "Realização do banho no RN pelo cuidador – supervisionado",
-    ],
-    textoFamilia:
-      "Dê banho em um ambiente sem corrente de ar, com água morna (teste no seu antebraço). Prepare tudo antes de despir o bebê e seque-o bem logo após, começando pela cabeça.",
-  },
-  {
-    cuidado: "Higiene do Recém-Nascido",
-    guia: "Coto umbilical e troca de fraldas",
-    intervencoes: [
-      "Orientações sobre cuidados com o coto umbilical",
-      "Realização da limpeza do coto umbilical na presença do cuidador",
-      "Realização da limpeza do coto umbilical pelo cuidador – supervisionado",
-      "Orientações sobre a troca de fraldas",
-      "Realização da troca de fraldas do RN na presença do cuidador",
-      "Realização da troca de fraldas do RN pelo cuidador - supervisionado",
-    ],
-    textoFamilia:
-      "Limpe o coto umbilical com álcool 70% a cada troca de fralda, mantendo-o sempre seco e exposto ao ar. Troque as fraldas sempre que necessário, limpando da frente para trás.",
-  },
-  {
-    cuidado: "Alimentação do Recém-Nascido",
-    guia: "Amamentação ou outra via prescrita",
-    intervencoes: [
-      "Orientações sobre amamentação/outra via prescrita",
-      "Auxílio no posicionamento e pega",
-      "Auxílio na ordenha",
-      "Realização da alimentação do RN",
-      "Realização da alimentação pelo cuidador – supervisionado",
-    ],
-    textoFamilia:
-      "Ofereça o peito em livre demanda, garantindo boca bem aberta e queixo encostado na mama. Se a via for outra (sonda/copo), siga rigorosamente a orientação da equipe quanto a volume e frequência.",
-  },
-  {
-    cuidado: "Posicionamento Seguro do Recém-Nascido",
-    guia: "Sono e posicionamento seguros",
-    intervencoes: [
-      "Orientações sobre posicionamento seguro do RN",
-      "Realização do posicionamento seguro do RN na presença do cuidador",
-      "Realização do posicionamento seguro do RN pelo cuidador – supervisionado",
-    ],
-    textoFamilia:
-      "Coloque o bebê sempre de barriga para cima para dormir, em superfície firme, sem travesseiros, protetores de berço ou objetos soltos.",
-  },
-  {
-    cuidado: "Administração de medicamentos",
-    guia: "Medicamentos via oral",
-    intervencoes: [
-      "Orientações sobre a administração de medicamentos via oral",
-      "Realização da administração de medicamentos via oral na presença do cuidador",
-      "Realização da administração de medicamentos via oral pelo cuidador – supervisionado",
-    ],
-    textoFamilia:
-      "Administre os medicamentos exatamente nos horários e doses prescritos, usando a seringa dosadora fornecida. Nunca interrompa por conta própria.",
-  },
-  {
-    cuidado: "Continuidade do cuidado",
-    guia: "Acompanhamento após a alta",
-    intervencoes: [
-      "Orientar sobre acompanhamento na UBS",
-      "Realizar encaminhamentos necessários",
-      "Orientar acompanhamento ambulatorial no hospital",
-    ],
-    textoFamilia:
-      "Compareça à Unidade Básica de Saúde mais próxima em até 5 dias após a alta e mantenha as consultas de retorno agendadas pelo hospital.",
-  },
+    {
+        cuidado: "Banho do Recém-Nascido",
+        guia: "Como dar banho no bebê",
+        intervencoes: [
+            "Orientações sobre o banho do RN (controle térmico, temperatura da água)",
+            "Realização do banho no RN na presença do cuidador",
+            "Realização do banho no RN pelo cuidador – supervisionado",
+        ],
+        textoFamilia: "Dê banho em um ambiente sem corrente de ar, com água morna (teste no seu antebraço). Prepare tudo antes de despir o bebê e seque-o bem logo após, começando pela cabeça.",
+    },
+    {
+        cuidado: "Higiene do Recém-Nascido",
+        guia: "Coto umbilical e troca de fraldas",
+        intervencoes: [
+            "Orientações sobre cuidados com o coto umbilical",
+            "Realização da limpeza do coto umbilical na presença do cuidador",
+            "Realização da limpeza do coto umbilical pelo cuidador – supervisionado",
+            "Orientações sobre a troca de fraldas",
+            "Realização da troca de fraldas do RN na presença do cuidador",
+            "Realização da troca de fraldas do RN pelo cuidador - supervisionado",
+        ],
+        textoFamilia: "Limpe o coto umbilical com álcool 70% a cada troca de fralda, mantendo-o sempre seco e exposto ao ar. Troque as fraldas sempre que necessário, limpando da frente para trás.",
+    },
+    {
+        cuidado: "Alimentação do Recém-Nascido",
+        guia: "Amamentação ou outra via prescrita",
+        intervencoes: [
+            "Orientações sobre amamentação/outra via prescrita",
+            "Auxílio no posicionamento e pega",
+            "Auxílio na ordenha",
+            "Realização da alimentação do RN",
+            "Realização da alimentação pelo cuidador – supervisionado",
+        ],
+        textoFamilia: "Ofereça o peito em livre demanda, garantindo boca bem aberta e queixo encostado na mama. Se a via for outra (sonda/copo), siga rigorosamente a orientação da equipe quanto a volume e frequência.",
+    },
+    {
+        cuidado: "Posicionamento Seguro do Recém-Nascido",
+        guia: "Sono e posicionamento seguros",
+        intervencoes: [
+            "Orientações sobre posicionamento seguro do RN",
+            "Realização do posicionamento seguro do RN na presença do cuidador",
+            "Realização do posicionamento seguro do RN pelo cuidador – supervisionado",
+        ],
+        textoFamilia: "Coloque o bebê sempre de barriga para cima para dormir, em superfície firme, sem travesseiros, protetores de berço ou objetos soltos.",
+    },
+    {
+        cuidado: "Administração de medicamentos",
+        guia: "Medicamentos via oral",
+        intervencoes: [
+            "Orientações sobre a administração de medicamentos via oral",
+            "Realização da administração de medicamentos via oral na presença do cuidador",
+            "Realização da administração de medicamentos via oral pelo cuidador – supervisionado",
+        ],
+        textoFamilia: "Administre os medicamentos exatamente nos horários e doses prescritos, usando a seringa dosadora fornecida. Nunca interrompa por conta própria.",
+    },
+    {
+        cuidado: "Continuidade do cuidado",
+        guia: "Acompanhamento após a alta",
+        intervencoes: [
+            "Orientar sobre acompanhamento na UBS",
+            "Realizar encaminhamentos necessários",
+            "Orientar acompanhamento ambulatorial no hospital",
+        ],
+        textoFamilia: "Compareça à Unidade Básica de Saúde mais próxima em até 5 dias após a alta e mantenha as consultas de retorno agendadas pelo hospital.",
+    },
 ];
-
 const SINAIS_ALERTA = [
-  "Febre (temperatura acima de 37,8°C) ou temperatura baixa (abaixo de 36°C)",
-  "Recusa alimentar ou dificuldade para mamar",
-  "Vômitos persistentes",
-  "Dificuldade para respirar, gemidos ou batimento de asas do nariz",
-  "Pele ou lábios arroxeados ou muito amarelados",
-  "Choro fraco, gemente ou ausência de choro",
-  "Sangramento, secreção ou odor no coto umbilical",
-  "Menos de 6 fraldas molhadas por dia",
+    "Febre (temperatura acima de 37,8°C) ou temperatura baixa (abaixo de 36°C)",
+    "Recusa alimentar ou dificuldade para mamar",
+    "Vômitos persistentes",
+    "Dificuldade para respirar, gemidos ou batimento de asas do nariz",
+    "Pele ou lábios arroxeados ou muito amarelados",
+    "Choro fraco, gemente ou ausência de choro",
+    "Sangramento, secreção ou odor no coto umbilical",
+    "Menos de 6 fraldas molhadas por dia",
 ];
-
 /* ---------- Identidade visual ---------- */
 /* Paleta: inspirada em incubadora neonatal — não o cream/terracota genérico nem dark mode.
    Base: branco-algodão quente + azul-incubadora (#2C5F6F) + coral suave de identificação (#E8836B)
    + verde "sinal vital estável" (#5B8C6E) para confirmações. Tipografia: serifada editorial para
    títulos (autoridade clínica) + sans utilitária para dados de formulário. */
-
 const COLORS = {
-  bg: "#FBF8F4",
-  panel: "#FFFFFF",
-  ink: "#1F2D2E",
-  inkSoft: "#5C6B6C",
-  line: "#E4DED3",
-  teal: "#2C5F6F",
-  tealDeep: "#1B4350",
-  coral: "#E0764F",
-  coralSoft: "#FBE9E1",
-  green: "#4F8767",
-  greenSoft: "#E7F1EA",
-  amber: "#C98A2A",
-  amberSoft: "#FBF0DD",
+    bg: "#FBF8F4",
+    panel: "#FFFFFF",
+    ink: "#1F2D2E",
+    inkSoft: "#5C6B6C",
+    line: "#E4DED3",
+    teal: "#2C5F6F",
+    tealDeep: "#1B4350",
+    coral: "#E0764F",
+    coralSoft: "#FBE9E1",
+    green: "#4F8767",
+    greenSoft: "#E7F1EA",
+    amber: "#C98A2A",
+    amberSoft: "#FBF0DD",
 };
-
 const styleSheet = `
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -507,234 +493,155 @@ const styleSheet = `
     .panel { break-inside: avoid; }
   }
 `;
-
 /* ---------- Componente principal ---------- */
-
 function App() {
-  const [aba, setAba] = useState("d1");
-  const [rn, setRn] = useState({
-    nome: "", dn: "", ig: "", peso: "", dataAlta: "", responsavel: "", profissional: "",
-  });
-  const [respostas, setRespostas] = useState({}); // { "d1-0": "sim" | "nao" }
-  const [intervencoes, setIntervencoes] = useState({}); // { "Banho do Recém-Nascido-0": true }
-
-  const setResposta = (domId, idx, val) =>
-    setRespostas((r) => ({ ...r, [`${domId}-${idx}`]: val }));
-
-  const toggleIntervencao = (cuidado, idx) =>
-    setIntervencoes((s) => {
-      const key = `${cuidado}-${idx}`;
-      return { ...s, [key]: !s[key] };
+    const [aba, setAba] = useState("d1");
+    const [rn, setRn] = useState({
+        nome: "", dn: "", ig: "", peso: "", dataAlta: "", responsavel: "", profissional: "",
     });
-
-  const progressoDominio = (dom) => {
-    const total = dom.itens.length;
-    const respondidos = dom.itens.filter((_, i) => respostas[`${dom.id}-${i}`]).length;
-    return { total, respondidos };
-  };
-
-  const todosRespondidos = useMemo(() => {
-    return DOMINIOS.every((d) => d.itens.every((_, i) => respostas[`${d.id}-${i}`]));
-  }, [respostas]);
-
-  const pendencias = useMemo(() => {
-    const list = [];
-    DOMINIOS.forEach((d) => {
-      d.itens.forEach((item, i) => {
-        if (respostas[`${d.id}-${i}`] === "nao") {
-          list.push(`${d.subtitulo}: ${item}`);
-        }
-      });
+    const [respostas, setRespostas] = useState({}); // { "d1-0": "sim" | "nao" }
+    const [intervencoes, setIntervencoes] = useState({}); // { "Banho do Recém-Nascido-0": true }
+    const setResposta = (domId, idx, val) => setRespostas((r) => (Object.assign(Object.assign({}, r), { [`${domId}-${idx}`]: val })));
+    const toggleIntervencao = (cuidado, idx) => setIntervencoes((s) => {
+        const key = `${cuidado}-${idx}`;
+        return Object.assign(Object.assign({}, s), { [key]: !s[key] });
     });
-    return list;
-  }, [respostas]);
-
-  const altaSegura = todosRespondidos && pendencias.length === 0;
-
-  const cuidadosConcluidos = useMemo(() => {
-    return CUIDADOS.filter((c) =>
-      c.intervencoes.some((_, i) => intervencoes[`${c.cuidado}-${i}`])
-    );
-  }, [intervencoes]);
-
-  const goPrint = () => window.print();
-
-  return (
-    <div className="bundle-app">
-      <style>{styleSheet}</style>
-
-      <header className="topbar">
-        <div className="wrap">
-          <div className="eyebrow">UTIN · Bundle de Alta Hospitalar Responsável</div>
-          <h1 className="serif">Checklist de alta segura do recém-nascido</h1>
-          <p>Versão 1.0 — preenchimento por domínio, parecer automático e guia de orientações para a família.</p>
-        </div>
-      </header>
-
-      <div className="wrap">
-        <section className="ident-card">
-          <div className="eyebrow" style={{ color: COLORS.teal }}>Identificação do recém-nascido</div>
-          <div className="ident-grid">
-            <Campo label="Nome do RN" value={rn.nome} onChange={(v) => setRn({ ...rn, nome: v })} wide />
-            <Campo label="Data de nascimento" value={rn.dn} onChange={(v) => setRn({ ...rn, dn: v })} placeholder="dd/mm/aaaa" />
-            <Campo label="IG ao nascer" value={rn.ig} onChange={(v) => setRn({ ...rn, ig: v })} placeholder="ex.: 34 sem" />
-            <Campo label="Peso ao nascer" value={rn.peso} onChange={(v) => setRn({ ...rn, peso: v })} placeholder="ex.: 2350 g" />
-            <Campo label="Data da alta" value={rn.dataAlta} onChange={(v) => setRn({ ...rn, dataAlta: v })} placeholder="dd/mm/aaaa" />
-            <Campo label="Responsável" value={rn.responsavel} onChange={(v) => setRn({ ...rn, responsavel: v })} wide />
-            <Campo label="Profissional responsável" value={rn.profissional} onChange={(v) => setRn({ ...rn, profissional: v })} wide />
-          </div>
-        </section>
-
-        <nav className="tabs no-print">
-          {DOMINIOS.map((d) => {
-            const { total, respondidos } = progressoDominio(d);
-            return (
-              <button key={d.id} className={`tab ${aba === d.id ? "active" : ""}`} onClick={() => setAba(d.id)}>
-                {d.titulo}
-                <span className="dot">{respondidos}/{total}</span>
-              </button>
-            );
-          })}
-          <button className={`tab ${aba === "cuidados" ? "active" : ""}`} onClick={() => setAba("cuidados")}>
-            Cuidados & Intervenções
-          </button>
-          <button className={`tab ${aba === "guia" ? "active" : ""}`} onClick={() => setAba("guia")}>
-            Guia para a família
-          </button>
-        </nav>
-
-        {DOMINIOS.map((d) => {
-          if (aba !== d.id) return null;
-          const { total, respondidos } = progressoDominio(d);
-          const pct = Math.round((respondidos / total) * 100);
-          const naoCount = d.itens.filter((_, i) => respostas[`${d.id}-${i}`] === "nao").length;
-          return (
-            <section className="panel" key={d.id}>
-              <div className="panel-head">
-                <div>
-                  <h2 className="serif">{d.titulo} — {d.subtitulo}</h2>
-                  <p className="sub">{total} critérios a confirmar antes da alta.</p>
-                </div>
-                <span className={`progress-pill ${pct === 100 && naoCount === 0 ? "full" : ""}`}>
-                  {pct === 100 ? (naoCount === 0 ? "Completo" : `${naoCount} pendência(s)`) : `${respondidos}/${total} avaliados`}
-                </span>
-              </div>
-              <div className="bar-track"><div className="bar-fill" style={{ width: `${pct}%` }} /></div>
-
-              {d.itens.map((item, i) => {
-                const val = respostas[`${d.id}-${i}`];
-                return (
-                  <div className="check-row" key={i}>
-                    <span className="label">{item}</span>
-                    <div className="seg">
-                      <button className={`yes ${val === "sim" ? "active" : ""}`} onClick={() => setResposta(d.id, i, "sim")}>SIM</button>
-                      <button className={`no ${val === "nao" ? "active" : ""}`} onClick={() => setResposta(d.id, i, "nao")}>NÃO</button>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {d.id === "d3" && todosRespondidos && (
-                <div className={`verdict ${altaSegura ? "ok" : "pending"}`}>
-                  <h3 className="serif">{altaSegura ? "Alta Segura Autorizada" : "Necessita Avaliação"}</h3>
-                  {altaSegura ? (
-                    <p style={{ margin: 0, fontSize: "0.88rem" }}>Todos os critérios dos três domínios foram atendidos.</p>
-                  ) : (
-                    <>
-                      <p style={{ margin: 0, fontSize: "0.88rem" }}>Pendências identificadas antes da alta:</p>
-                      <ul>{pendencias.map((p, i) => <li key={i}>{p}</li>)}</ul>
-                    </>
-                  )}
-                </div>
-              )}
-            </section>
-          );
-        })}
-
-        {aba === "cuidados" && (
-          <section className="panel">
-            <div className="panel-head">
-              <div>
-                <h2 className="serif">Cuidados e Intervenções Realizadas</h2>
-                <p className="sub">Marque as intervenções realizadas com o cuidador — isso alimenta o guia da família.</p>
-              </div>
-            </div>
-            {CUIDADOS.map((c) => (
-              <div className="care-block" key={c.cuidado}>
-                <h3>{c.cuidado}</h3>
-                {c.intervencoes.map((interv, i) => {
-                  const key = `${c.cuidado}-${i}`;
-                  const on = !!intervencoes[key];
-                  return (
-                    <div className="care-item" key={i} onClick={() => toggleIntervencao(c.cuidado, i)}>
-                      <span className={`check-box ${on ? "on" : ""}`}>{on ? "✓" : ""}</span>
-                      <span>{interv}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </section>
-        )}
-
-        {aba === "guia" && (
-          <section className="panel">
-            <div className="panel-head">
-              <div>
-                <h2 className="serif">Guia de Orientações para a Família</h2>
-                <p className="sub">Gerado a partir das intervenções marcadas em "Cuidados & Intervenções".</p>
-              </div>
-            </div>
-
-            {cuidadosConcluidos.length === 0 ? (
-              <div className="guide-empty">
-                Nenhuma intervenção marcada ainda. Volte para a aba <strong>Cuidados & Intervenções</strong> e marque o que foi realizado com o cuidador para gerar o guia personalizado.
-              </div>
-            ) : (
-              cuidadosConcluidos.map((c) => (
-                <div className="guide-section" key={c.cuidado}>
-                  <h3>{c.guia} <span className="tag">orientado</span></h3>
-                  <p>{c.textoFamilia}</p>
-                </div>
-              ))
-            )}
-
-            <div className="alert-box">
-              <h3>Procure atendimento imediato se o bebê apresentar:</h3>
-              <ul>{SINAIS_ALERTA.map((s, i) => <li key={i}>{s}</li>)}</ul>
-            </div>
-
-            <div className="footer-actions no-print">
-              <button className="btn primary" onClick={goPrint}>Imprimir guia + checklist</button>
-            </div>
-          </section>
-        )}
-
-        {aba !== "guia" && (
-          <div className="footer-actions no-print">
-            <button className="btn ghost" onClick={goPrint}>Imprimir checklist completo</button>
-          </div>
-        )}
-
-        <p className="credit">
-          Bundle elaborado pela curadoria técnico-científica da aluna <strong>Maria Divina Vieira de Sá</strong>,
-          sob orientação da <strong>Profa. Dra. Jessica de Menezes Nogueira</strong>.
-        </p>
-      </div>
-    </div>
-  );
+    const progressoDominio = (dom) => {
+        const total = dom.itens.length;
+        const respondidos = dom.itens.filter((_, i) => respostas[`${dom.id}-${i}`]).length;
+        return { total, respondidos };
+    };
+    const todosRespondidos = useMemo(() => {
+        return DOMINIOS.every((d) => d.itens.every((_, i) => respostas[`${d.id}-${i}`]));
+    }, [respostas]);
+    const pendencias = useMemo(() => {
+        const list = [];
+        DOMINIOS.forEach((d) => {
+            d.itens.forEach((item, i) => {
+                if (respostas[`${d.id}-${i}`] === "nao") {
+                    list.push(`${d.subtitulo}: ${item}`);
+                }
+            });
+        });
+        return list;
+    }, [respostas]);
+    const altaSegura = todosRespondidos && pendencias.length === 0;
+    const cuidadosConcluidos = useMemo(() => {
+        return CUIDADOS.filter((c) => c.intervencoes.some((_, i) => intervencoes[`${c.cuidado}-${i}`]));
+    }, [intervencoes]);
+    const goPrint = () => window.print();
+    return (React.createElement("div", { className: "bundle-app" },
+        React.createElement("style", null, styleSheet),
+        React.createElement("header", { className: "topbar" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "eyebrow" }, "UTIN \u00B7 Bundle de Alta Hospitalar Respons\u00E1vel"),
+                React.createElement("h1", { className: "serif" }, "Checklist de alta segura do rec\u00E9m-nascido"),
+                React.createElement("p", null, "Vers\u00E3o 1.0 \u2014 preenchimento por dom\u00EDnio, parecer autom\u00E1tico e guia de orienta\u00E7\u00F5es para a fam\u00EDlia."))),
+        React.createElement("div", { className: "wrap" },
+            React.createElement("section", { className: "ident-card" },
+                React.createElement("div", { className: "eyebrow", style: { color: COLORS.teal } }, "Identifica\u00E7\u00E3o do rec\u00E9m-nascido"),
+                React.createElement("div", { className: "ident-grid" },
+                    React.createElement(Campo, { label: "Nome do RN", value: rn.nome, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { nome: v })), wide: true }),
+                    React.createElement(Campo, { label: "Data de nascimento", value: rn.dn, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { dn: v })), placeholder: "dd/mm/aaaa" }),
+                    React.createElement(Campo, { label: "IG ao nascer", value: rn.ig, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { ig: v })), placeholder: "ex.: 34 sem" }),
+                    React.createElement(Campo, { label: "Peso ao nascer", value: rn.peso, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { peso: v })), placeholder: "ex.: 2350 g" }),
+                    React.createElement(Campo, { label: "Data da alta", value: rn.dataAlta, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { dataAlta: v })), placeholder: "dd/mm/aaaa" }),
+                    React.createElement(Campo, { label: "Respons\u00E1vel", value: rn.responsavel, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { responsavel: v })), wide: true }),
+                    React.createElement(Campo, { label: "Profissional respons\u00E1vel", value: rn.profissional, onChange: (v) => setRn(Object.assign(Object.assign({}, rn), { profissional: v })), wide: true }))),
+            React.createElement("nav", { className: "tabs no-print" },
+                DOMINIOS.map((d) => {
+                    const { total, respondidos } = progressoDominio(d);
+                    return (React.createElement("button", { key: d.id, className: `tab ${aba === d.id ? "active" : ""}`, onClick: () => setAba(d.id) },
+                        d.titulo,
+                        React.createElement("span", { className: "dot" },
+                            respondidos,
+                            "/",
+                            total)));
+                }),
+                React.createElement("button", { className: `tab ${aba === "cuidados" ? "active" : ""}`, onClick: () => setAba("cuidados") }, "Cuidados & Interven\u00E7\u00F5es"),
+                React.createElement("button", { className: `tab ${aba === "guia" ? "active" : ""}`, onClick: () => setAba("guia") }, "Guia para a fam\u00EDlia")),
+            DOMINIOS.map((d) => {
+                if (aba !== d.id)
+                    return null;
+                const { total, respondidos } = progressoDominio(d);
+                const pct = Math.round((respondidos / total) * 100);
+                const naoCount = d.itens.filter((_, i) => respostas[`${d.id}-${i}`] === "nao").length;
+                return (React.createElement("section", { className: "panel", key: d.id },
+                    React.createElement("div", { className: "panel-head" },
+                        React.createElement("div", null,
+                            React.createElement("h2", { className: "serif" },
+                                d.titulo,
+                                " \u2014 ",
+                                d.subtitulo),
+                            React.createElement("p", { className: "sub" },
+                                total,
+                                " crit\u00E9rios a confirmar antes da alta.")),
+                        React.createElement("span", { className: `progress-pill ${pct === 100 && naoCount === 0 ? "full" : ""}` }, pct === 100 ? (naoCount === 0 ? "Completo" : `${naoCount} pendência(s)`) : `${respondidos}/${total} avaliados`)),
+                    React.createElement("div", { className: "bar-track" },
+                        React.createElement("div", { className: "bar-fill", style: { width: `${pct}%` } })),
+                    d.itens.map((item, i) => {
+                        const val = respostas[`${d.id}-${i}`];
+                        return (React.createElement("div", { className: "check-row", key: i },
+                            React.createElement("span", { className: "label" }, item),
+                            React.createElement("div", { className: "seg" },
+                                React.createElement("button", { className: `yes ${val === "sim" ? "active" : ""}`, onClick: () => setResposta(d.id, i, "sim") }, "SIM"),
+                                React.createElement("button", { className: `no ${val === "nao" ? "active" : ""}`, onClick: () => setResposta(d.id, i, "nao") }, "N\u00C3O"))));
+                    }),
+                    d.id === "d3" && todosRespondidos && (React.createElement("div", { className: `verdict ${altaSegura ? "ok" : "pending"}` },
+                        React.createElement("h3", { className: "serif" }, altaSegura ? "Alta Segura Autorizada" : "Necessita Avaliação"),
+                        altaSegura ? (React.createElement("p", { style: { margin: 0, fontSize: "0.88rem" } }, "Todos os crit\u00E9rios dos tr\u00EAs dom\u00EDnios foram atendidos.")) : (React.createElement(React.Fragment, null,
+                            React.createElement("p", { style: { margin: 0, fontSize: "0.88rem" } }, "Pend\u00EAncias identificadas antes da alta:"),
+                            React.createElement("ul", null, pendencias.map((p, i) => React.createElement("li", { key: i }, p)))))))));
+            }),
+            aba === "cuidados" && (React.createElement("section", { className: "panel" },
+                React.createElement("div", { className: "panel-head" },
+                    React.createElement("div", null,
+                        React.createElement("h2", { className: "serif" }, "Cuidados e Interven\u00E7\u00F5es Realizadas"),
+                        React.createElement("p", { className: "sub" }, "Marque as interven\u00E7\u00F5es realizadas com o cuidador \u2014 isso alimenta o guia da fam\u00EDlia."))),
+                CUIDADOS.map((c) => (React.createElement("div", { className: "care-block", key: c.cuidado },
+                    React.createElement("h3", null, c.cuidado),
+                    c.intervencoes.map((interv, i) => {
+                        const key = `${c.cuidado}-${i}`;
+                        const on = !!intervencoes[key];
+                        return (React.createElement("div", { className: "care-item", key: i, onClick: () => toggleIntervencao(c.cuidado, i) },
+                            React.createElement("span", { className: `check-box ${on ? "on" : ""}` }, on ? "✓" : ""),
+                            React.createElement("span", null, interv)));
+                    })))))),
+            aba === "guia" && (React.createElement("section", { className: "panel" },
+                React.createElement("div", { className: "panel-head" },
+                    React.createElement("div", null,
+                        React.createElement("h2", { className: "serif" }, "Guia de Orienta\u00E7\u00F5es para a Fam\u00EDlia"),
+                        React.createElement("p", { className: "sub" }, "Gerado a partir das interven\u00E7\u00F5es marcadas em \"Cuidados & Interven\u00E7\u00F5es\"."))),
+                cuidadosConcluidos.length === 0 ? (React.createElement("div", { className: "guide-empty" },
+                    "Nenhuma interven\u00E7\u00E3o marcada ainda. Volte para a aba ",
+                    React.createElement("strong", null, "Cuidados & Interven\u00E7\u00F5es"),
+                    " e marque o que foi realizado com o cuidador para gerar o guia personalizado.")) : (cuidadosConcluidos.map((c) => (React.createElement("div", { className: "guide-section", key: c.cuidado },
+                    React.createElement("h3", null,
+                        c.guia,
+                        " ",
+                        React.createElement("span", { className: "tag" }, "orientado")),
+                    React.createElement("p", null, c.textoFamilia))))),
+                React.createElement("div", { className: "alert-box" },
+                    React.createElement("h3", null, "Procure atendimento imediato se o beb\u00EA apresentar:"),
+                    React.createElement("ul", null, SINAIS_ALERTA.map((s, i) => React.createElement("li", { key: i }, s)))),
+                React.createElement("div", { className: "footer-actions no-print" },
+                    React.createElement("button", { className: "btn primary", onClick: goPrint }, "Imprimir guia + checklist")))),
+            aba !== "guia" && (React.createElement("div", { className: "footer-actions no-print" },
+                React.createElement("button", { className: "btn ghost", onClick: goPrint }, "Imprimir checklist completo"))),
+            React.createElement("p", { className: "credit" },
+                "Bundle elaborado pela curadoria t\u00E9cnico-cient\u00EDfica da aluna ",
+                React.createElement("strong", null, "Maria Divina Vieira de S\u00E1"),
+                ", sob orienta\u00E7\u00E3o da ",
+                React.createElement("strong", null, "Profa. Dra. Jessica de Menezes Nogueira"),
+                "."))));
 }
-
 function Campo({ label, value, onChange, placeholder, wide }) {
-  return (
-    <div className="field" style={wide ? { gridColumn: "span 2" } : undefined}>
-      <label>{label}</label>
-      <input value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
-    </div>
-  );
+    return (React.createElement("div", { className: "field", style: wide ? { gridColumn: "span 2" } : undefined },
+        React.createElement("label", null, label),
+        React.createElement("input", { value: value, placeholder: placeholder, onChange: (e) => onChange(e.target.value) })));
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
 </script>
 </body>
 </html>
